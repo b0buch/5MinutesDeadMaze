@@ -24,6 +24,8 @@ const player = {
     speed: 3
 };
 
+
+
 //mouse
 let mouseX = 0;
 let mouseY = 0;
@@ -43,7 +45,6 @@ canvas.addEventListener("mousemove", function(event) {
     let length = Math.sqrt(dx * dx + dy * dy);
     dx = dx / length;
     dy = dy / length;
-
 })
 
 
@@ -61,7 +62,6 @@ document.addEventListener("mousedown", function(event) {
         height: 10,
         speed: 7
     }
-
     bullets.push(newbullet);
 });
 
@@ -92,29 +92,28 @@ function collision(a, b) {
 
 
 
-
 // Update 
-
 function update() {
     let oldX = player.x;
     let oldY = player.y;
 
-    if (keys["w"]) {
+    if (keys["w"])
         player.y -= player.speed;
-    }
-    if (keys["s"]) {
+
+    if (keys["s"])
         player.y += player.speed;
-    }
-    if (keys["a"]) {
+
+    if (keys["a"])
         player.x -= player.speed;
-    }
-    if (keys["d"]) {
+
+    if (keys["d"])
         player.x += player.speed;
-    }
 
     //collision with maze wall 
-    for (const wall of walls) { 
-        if (collision(player, wall)) {
+    for (const wall of walls)
+    { 
+        if (collision(player, wall)) 
+        {
             player.x = oldX;
             player.y = oldY;
         }
@@ -122,19 +121,17 @@ function update() {
 
 
     //limit for player
-    if (player.x < 0) {
+    if (player.x < 0) 
         player.x = 0;
-    }
-    if (player.y < 0) {
-        player.y = 0;
-    }
-    if (player.x + player.width > canvas.width){
-        player.x = canvas.width - player.width;
-    }
-    if (player.y + player.height > canvas.height) {
-        player.y = canvas.height - player.height;
-    }
 
+    if (player.y < 0) 
+        player.y = 0;
+
+    if (player.x + player.width > canvas.width)
+        player.x = canvas.width - player.width;
+
+    if (player.y + player.height > canvas.height)
+        player.y = canvas.height - player.height;
 
     //Bullet Colision
     for (let i = bullets.length - 1; i >= 0; i--) {
@@ -161,15 +158,20 @@ function update() {
         }
 
         // Remove bullet if it leaves canvas
-        if (bullet.x < 0 || bullet.y < 0 || bullet.x + bullet.width > canvas.width || bullet.y + bullet.height > canvas.height){
+        if (
+            bullet.x < 0 ||
+            bullet.y < 0 ||
+            bullet.x + bullet.width > canvas.width ||
+            bullet.y + bullet.height > canvas.height
+            ){
             bullets.splice(i, 1);
         }
     }
 }
 
 
-//drawing
 
+//drawing
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -207,13 +209,16 @@ function draw() {
         player.height
     );
 }
-//game loop
 
+
+
+//game loop
 function gameLoop() {
     update();
     draw();
     requestAnimationFrame(gameLoop);
 }
+
 
 
 //starting the game
