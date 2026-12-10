@@ -1,4 +1,5 @@
-import { walls } from "./map.js";
+import { MAP } from "./map.js";
+import { TILE } from "./config.js";
 
 // Do two rectangles overlap? (AABB collision)
 export function collision(a, b) {
