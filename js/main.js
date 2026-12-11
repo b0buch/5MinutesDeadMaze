@@ -4,6 +4,7 @@ import { camera, updateCamera } from "./camera.js";
 import { player, updatePlayer, drawPlayer } from "./player.js";
 import { updateBullets, drawBullets } from "./bullets.js";
 import { drawMap } from "./map.js";
+import { drawTimer } from "./timer.js";
 
 function update() {
     updatePlayer();
@@ -22,6 +23,7 @@ function draw() {
     drawPlayer(ctx);
 
     ctx.restore(); // from here: screen coordinates again
+    drawTimer(ctx)
 
     // HUD (does not move with the map) - for later: HP, timer, score
     ctx.fillStyle = "white";
@@ -32,6 +34,7 @@ function draw() {
 function gameLoop() {
     update();
     draw();
+
     requestAnimationFrame(gameLoop);
 }
 

@@ -1,5 +1,4 @@
-import { isWallAt, MAP } from "./map.js";
-import { TILE } from "./config.js";
+import { isWallAt } from "./map.js";
 
 // Do two rectangles overlap? (AABB collision)
 export function collision(a, b) {

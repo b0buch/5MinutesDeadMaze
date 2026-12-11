@@ -4,8 +4,8 @@ import { hitsAnyWall } from "./collision.js";
 
 // Player (position in the world)
 export const player = {
-    x: 380,
-    y: 280,
+    x: 140,
+    y: 140,
     width: 20,
     height: 10,
     speed: 3
