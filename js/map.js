@@ -33,7 +33,7 @@ export function isWallAt(x, y){
     const col = Math.floor(x / TILE);
     const row = Math.floor(y / TILE);
 
-    if (row <= 0 || row >= MAP.length || col <= 0 || col >= MAP[row].length){
+    if (row < 0 || row >= MAP.length || col <= 0 || col >= MAP[row].length){
         return true;
     }
     return MAP[row][col] === "#";
