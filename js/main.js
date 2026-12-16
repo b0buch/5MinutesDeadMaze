@@ -2,16 +2,53 @@
 import { canvas, ctx } from "./canvas.js";
 import { camera, updateCamera } from "./camera.js";
 import { player, updatePlayer, drawPlayer } from "./player.js";
-import { updateBullets, drawBullets } from "./bullets.js";
+import { updateBullets, drawBullets, score } from "./bullets.js";
 import { drawMap } from "./map.js";
-import { drawTimer } from "./timer.js";
+import { drawTimer, getRemainingTime } from "./timer.js";
 import { updateEnemies, drawEnemies } from "./enemies.js";
+
+// Game state: "playing" | "lost" | "won"
+let gameState = "playing";
+
+// R = restart (only after the game is over)
+document.addEventListener("keydown", function (event) {
+    if (event.key.toLowerCase() === "r" && gameState !== "playing") {
+        location.reload();
+    }
+});
 
 function update() {
     updatePlayer();
-    updateEnemies()
+    updateEnemies();
     updateBullets();
     updateCamera();
+}
+
+function drawHUD() {
+    ctx.fillStyle = "white";
+    ctx.font = "20px Arial";
+    ctx.textAlign = "left";
+    ctx.fillText("HP: " + player.hp, 10, 30);
+    ctx.fillText("Score: " + score, 10, 60);
+}
+
+function drawEndScreen() {
+    // Darken the whole screen
+    ctx.fillStyle = "rgba(0, 0, 0, 0.6)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.save(); // textAlign/font only for this screen
+    ctx.fillStyle = "white";
+    ctx.textAlign = "center";
+
+    const title = gameState === "won" ? "DU HAST ÜBERLEBT!" : "GAME OVER";
+    ctx.font = "64px Arial";
+    ctx.fillText(title, canvas.width / 2, canvas.height / 2 - 20);
+
+    ctx.font = "28px Arial";
+    ctx.fillText("Score: " + score, canvas.width / 2, canvas.height / 2 + 30);
+    ctx.fillText("R = neu starten", canvas.width / 2, canvas.height / 2 + 80);
+    ctx.restore();
 }
 
 function draw() {
@@ -21,23 +58,32 @@ function draw() {
     ctx.translate(-camera.x, -camera.y); // from here: world coordinates
 
     drawMap(ctx);
+    drawEnemies(ctx);
     drawBullets(ctx);
     drawPlayer(ctx);
-    drawEnemies(ctx)
 
     ctx.restore(); // from here: screen coordinates again
-    drawTimer(ctx)
 
-    // HUD (does not move with the map) - for later: HP, timer, score
-    ctx.fillStyle = "white";
-    ctx.font = "16px Arial";
-    ctx.fillText("x: " + Math.round(player.x) + "  y: " + Math.round(player.y), 10, 20);
+    drawTimer(ctx);
+    drawHUD();
+
+    if (gameState !== "playing") {
+        drawEndScreen();
+    }
 }
 
 function gameLoop() {
-    update();
-    draw();
+    if (gameState === "playing") {
+        update();
 
+        if (player.hp <= 0) {
+            gameState = "lost";
+        } else if (getRemainingTime() === 0) {
+            gameState = "won";
+        }
+    }
+
+    draw();
     requestAnimationFrame(gameLoop);
 }
 

@@ -1,6 +1,6 @@
 import { TILE, SPAWN_INTERVAL } from "./config.js";
 import { player } from "./player.js";
-import { hitsAnyWall } from "./collision.js";
+import { collision, hitsAnyWall } from "./collision.js";
 import { MAP } from "./map.js";
 
 export const enemies = [];
@@ -83,6 +83,13 @@ export function updateEnemies(){
         const oldY = enemy.y;
         enemy.y += dy * enemy.speed;
         if (hitsAnyWall(enemy)) enemy.y = oldY;
+    }
+
+    for (let i = enemies.length - 1; i >= 0; i--){
+        if(collision(enemies[i], player)){
+            player.hp--
+            enemies.splice(i, 1);
+        }
     }
 }
 
