@@ -6,6 +6,7 @@ import { updateBullets, drawBullets, score } from "./bullets.js";
 import { drawMap } from "./map.js";
 import { drawTimer, getRemainingTime } from "./timer.js";
 import { updateEnemies, drawEnemies } from "./enemies.js";
+import { updatePathfinding } from "./pathfinding.js";
 
 // Game state: "playing" | "lost" | "won"
 let gameState = "playing";
@@ -19,6 +20,7 @@ document.addEventListener("keydown", function (event) {
 
 function update() {
     updatePlayer();
+    updatePathfinding();
     updateEnemies();
     updateBullets();
     updateCamera();

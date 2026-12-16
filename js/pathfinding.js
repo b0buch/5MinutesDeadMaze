@@ -5,7 +5,7 @@ import { player } from "./player.js";
 export let distances = [];
 
 const UPDATE_INTERVAL = 300;
-let lastUpdate = 0;
+let lastUpdate = -Infinity;
 
 export const DIRECTIONS = [[0, -1], [0, 1], [-1, 0], [1, 0]];
 
@@ -17,7 +17,7 @@ function computeDistances(){
 
     const startCol = Math.floor((player.x + player.width / 2) / TILE);
     const startRow = Math.floor((player.y + player.height / 2) / TILE);
-    distances[[startCol][startRow]];
+    distances[startRow][startCol] = 0;
 
     const queue = [[startCol, startRow]];
 
@@ -31,8 +31,8 @@ function computeDistances(){
             if(MAP[nRow][nCol] === "#")continue;
             if(distances[nRow][nCol] !== -1) continue;
 
-            distances[nRow][nCol] = distances[row][col] * 1;
-            queue.push([nCol][nRow]);
+            distances[nRow][nCol] = distances[row][col] + 1;
+            queue.push([nCol, nRow]);
         }
     }
 }
@@ -40,6 +40,6 @@ function computeDistances(){
 export function updatePathfinding(){
     if(performance.now() - lastUpdate > UPDATE_INTERVAL){
         computeDistances();
-        lastUpdate = performance.now;
+        lastUpdate = performance.now();
     }
 }
