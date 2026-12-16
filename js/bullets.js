@@ -3,6 +3,10 @@ import { mouse } from "./input.js";
 import { player } from "./player.js";
 import { camera } from "./camera.js";
 import { hitsAnyWall } from "./collision.js";
+import { enemies } from "./enemies.js";
+import { collision } from "./collision.js";
+
+export let score = 0;
 
 export const bullets = [];
 
@@ -59,6 +63,16 @@ export function updateBullets() {
             bullet.y + bullet.height > WORLD_HEIGHT
         ) {
             bullets.splice(i, 1);
+            continue;
+        }
+
+        for (let j = enemies.length - 1; j >= 0; j--){
+            if(collision(bullet, enemies[j])){
+                enemies.splice(j, 1);
+                bullets.splice(j, 1);
+                score++
+                break;
+            }
         }
     }
 }

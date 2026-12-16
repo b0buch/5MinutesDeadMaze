@@ -5,3 +5,4 @@ export const WORLD_WIDTH = 2200;
 export const WORLD_HEIGHT = 2000;
 export const TILE = 100;
 export const TIME = 300000.0;
+export const SPAWN_INTERVAL = 3000.0;

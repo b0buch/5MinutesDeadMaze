@@ -5,9 +5,11 @@ import { player, updatePlayer, drawPlayer } from "./player.js";
 import { updateBullets, drawBullets } from "./bullets.js";
 import { drawMap } from "./map.js";
 import { drawTimer } from "./timer.js";
+import { updateEnemies, drawEnemies } from "./enemies.js";
 
 function update() {
     updatePlayer();
+    updateEnemies()
     updateBullets();
     updateCamera();
 }
@@ -21,6 +23,7 @@ function draw() {
     drawMap(ctx);
     drawBullets(ctx);
     drawPlayer(ctx);
+    drawEnemies(ctx)
 
     ctx.restore(); // from here: screen coordinates again
     drawTimer(ctx)
