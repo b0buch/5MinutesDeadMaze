@@ -1,6 +1,7 @@
 import { WORLD_WIDTH, WORLD_HEIGHT, ZOOM } from "./config.js";
 import { canvas } from "./canvas.js";
 import { player } from "./player.js";
+import { mouse } from "./input.js";
 
 
 const viewWidth = canvas.width / ZOOM;
@@ -24,4 +25,11 @@ export function updateCamera() {
         camera.x = WORLD_WIDTH - viewWidth;
     if (camera.y > WORLD_HEIGHT - viewHeight)
         camera.y = WORLD_HEIGHT - viewHeight;
+}
+
+export function getMouseWorld(){
+    return{
+        x: mouse.x / ZOOM + camera.x,
+        y: mouse.y / ZOOM + camera.y
+    };
 }

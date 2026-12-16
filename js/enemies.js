@@ -3,6 +3,7 @@ import { player } from "./player.js";
 import { collision, hitsAnyWall } from "./collision.js";
 import { MAP } from "./map.js";
 import { distances, DIRECTIONS } from "./pathfinding.js";
+import { fillCircle } from "./canvas.js";
 
 export const enemies = [];
 
@@ -12,6 +13,7 @@ function spawnEnemy(x, y){
         y: y,
         width: 24,
         height: 24,
+        angle: 0,
         speed: 1
     });
 }
@@ -95,6 +97,8 @@ export function updateEnemies(){
         dx = dx / length;
         dy = dy / length;
 
+        enemy.angle = Math.atan2(dy, dx);
+
         //Movement        
         // Move on X, undo if it hits a wall
         const oldX = enemy.x;
@@ -115,9 +119,35 @@ export function updateEnemies(){
     }
 }
 
-export function drawEnemies(ctx){
-    ctx.fillStyle = "red";
-    for (const enemy of enemies){
-        ctx.fillRect(enemy.x, enemy.y, enemy.width, enemy.height);
+export function drawEnemies(ctx) {
+    for (const enemy of enemies) {
+        // Small sway, so zombies look like they stumble
+        const sway = Math.sin(performance.now() / 150 + enemy.x) * 0.15;
+
+        ctx.save();
+        ctx.translate(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2);
+        ctx.rotate(enemy.angle + sway);
+
+        // Arms reaching forward
+        ctx.fillStyle = "#4f7d3a";
+        ctx.fillRect(2, -12, 16, 5);
+        ctx.fillRect(2, 7, 16, 5);
+
+        // Torn shirt
+        ctx.fillStyle = "#6b5a4a";
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 9, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Head
+        ctx.fillStyle = "#7fb069";
+        fillCircle(ctx, 0, 0, 8);
+
+        // Red eyes (looking forward)
+        ctx.fillStyle = "red";
+        ctx.fillRect(4, -4, 2, 2);
+        ctx.fillRect(4, 2, 2, 2);
+
+        ctx.restore();
     }
 }

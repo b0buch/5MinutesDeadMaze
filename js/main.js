@@ -1,6 +1,6 @@
 // Entry point: game loop - calls update and draw of all parts
 import { canvas, ctx } from "./canvas.js";
-import { camera, updateCamera } from "./camera.js";
+import { camera, updateCamera, getMouseWorld } from "./camera.js";
 import { player, updatePlayer, drawPlayer } from "./player.js";
 import { updateBullets, drawBullets, score } from "./bullets.js";
 import { drawMap } from "./map.js";
@@ -25,6 +25,11 @@ function update() {
     updateEnemies();
     updateBullets();
     updateCamera();
+    const aim = getMouseWorld();
+    player.angle = Math.atan2(
+        aim.y - (player.y + player.height / 2),
+        aim.x - (player.x + player.width / 2)
+    );
 }
 
 function drawHUD() {
