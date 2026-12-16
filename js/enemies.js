@@ -12,7 +12,7 @@ function spawnEnemy(x, y){
         y: y,
         width: 24,
         height: 24,
-        speed: 1.5
+        speed: 1
     });
 }
 

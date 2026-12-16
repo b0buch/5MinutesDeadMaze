@@ -6,3 +6,5 @@ export const WORLD_HEIGHT = 2000;
 export const TILE = 100;
 export const TIME = 300000.0;
 export const SPAWN_INTERVAL = 3000.0;
+export const ZOOM = 3.5;
+export const SHOOT_COOLDOWN = 300;

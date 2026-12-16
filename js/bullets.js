@@ -1,4 +1,4 @@
-import { WORLD_WIDTH, WORLD_HEIGHT } from "./config.js";
+import { WORLD_WIDTH, WORLD_HEIGHT, ZOOM, SHOOT_COOLDOWN } from "./config.js";
 import { mouse } from "./input.js";
 import { player } from "./player.js";
 import { camera } from "./camera.js";
@@ -10,14 +10,16 @@ export let score = 0;
 
 export const bullets = [];
 
+let lastShotTime = -Infinity;
+
 function shoot() {
     // Player center in the world
     const startX = player.x + player.width / 2;
     const startY = player.y + player.height / 2;
 
     // Mouse position in the world = screen position + camera
-    const targetX = mouse.x + camera.x;
-    const targetY = mouse.y + camera.y;
+    const targetX = mouse.x / ZOOM + camera.x;
+    const targetY = mouse.y / ZOOM + camera.y;
 
     let dx = targetX - startX;
     let dy = targetY - startY;
@@ -43,7 +45,11 @@ function shoot() {
 export function updateBullets() {
     // New click? -> shoot once
     if (mouse.clicked) {
-        shoot();
+        if(performance.now() - lastShotTime >= SHOOT_COOLDOWN){
+            shoot();
+            lastShotTime = performance.now();
+        }
+        
         mouse.clicked = false;
     }
 

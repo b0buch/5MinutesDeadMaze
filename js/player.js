@@ -8,7 +8,7 @@ export const player = {
     y: 140,
     width: 20,
     height: 10,
-    speed: 3,
+    speed: 1.5,
     hp: 3
 };
 

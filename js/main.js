@@ -7,6 +7,7 @@ import { drawMap } from "./map.js";
 import { drawTimer, getRemainingTime } from "./timer.js";
 import { updateEnemies, drawEnemies } from "./enemies.js";
 import { updatePathfinding } from "./pathfinding.js";
+import { ZOOM } from "./config.js";
 
 // Game state: "playing" | "lost" | "won"
 let gameState = "playing";
@@ -57,6 +58,7 @@ function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     ctx.save();
+    ctx.scale(ZOOM, ZOOM);
     ctx.translate(-camera.x, -camera.y); // from here: world coordinates
 
     drawMap(ctx);
