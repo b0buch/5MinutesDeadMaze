@@ -22,3 +22,8 @@ export function drawTimer(ctx){
     ctx.font = "42px Arial";
     ctx.fillText("Time: " + min + ":" + String(sec).padStart(2, "0"), 360, 60);
 }
+
+export function getMinute(){
+    const elapsed = TIME - getRemainingTime();
+    return Math.floor(elapsed / 60000);
+}

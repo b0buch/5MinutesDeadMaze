@@ -4,7 +4,7 @@ import { camera, updateCamera, getMouseWorld } from "./camera.js";
 import { player, updatePlayer, drawPlayer } from "./player.js";
 import { updateBullets, drawBullets, score } from "./bullets.js";
 import { drawMap } from "./map.js";
-import { drawTimer, getRemainingTime } from "./timer.js";
+import { drawTimer, getRemainingTime, getMinute } from "./timer.js";
 import { updateEnemies, drawEnemies } from "./enemies.js";
 import { updatePathfinding } from "./pathfinding.js";
 import { ZOOM } from "./config.js";
@@ -38,6 +38,7 @@ function drawHUD() {
     ctx.textAlign = "left";
     ctx.fillText("HP: " + player.hp, 10, 30);
     ctx.fillText("Score: " + score, 10, 60);
+    ctx.fillText("Welle: " + (getMinute() + 1), 10, 90);
 }
 
 function drawEndScreen() {

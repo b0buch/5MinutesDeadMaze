@@ -1,9 +1,10 @@
-import { TILE, SPAWN_INTERVAL } from "./config.js";
+import { TILE, SPAWN_INTERVAL, SPAWN_FACTOR, MIN_SPAWN_INTERVAL } from "./config.js";
 import { player } from "./player.js";
 import { collision, hitsAnyWall } from "./collision.js";
 import { MAP } from "./map.js";
 import { distances, DIRECTIONS } from "./pathfinding.js";
 import { fillCircle } from "./canvas.js";
+import { getMinute } from "./timer.js";
 
 export const enemies = [];
 
@@ -21,6 +22,11 @@ function spawnEnemy(x, y){
 spawnEnemy(5 * TILE + 30, 8 * TILE + 30);
 
 let lastSpawnTime = performance.now();
+
+function getSpawnInterval(){
+    const interval = SPAWN_INTERVAL * Math.pow(SPAWN_FACTOR, getMinute());
+    return Math.max(interval, MIN_SPAWN_INTERVAL);
+}
 
 function spawnRandomEnemy() {
     while(true){
@@ -52,7 +58,7 @@ function spawnRandomEnemy() {
 
 export function updateEnemies(){
 
-    if(performance.now() - lastSpawnTime > SPAWN_INTERVAL){
+    if(performance.now() - lastSpawnTime > getSpawnInterval()){
         spawnRandomEnemy();
         lastSpawnTime = performance.now();
     }

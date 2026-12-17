@@ -75,7 +75,7 @@ export function updateBullets() {
         for (let j = enemies.length - 1; j >= 0; j--){
             if(collision(bullet, enemies[j])){
                 enemies.splice(j, 1);
-                bullets.splice(j, 1);
+                bullets.splice(i, 1);
                 score++
                 break;
             }
