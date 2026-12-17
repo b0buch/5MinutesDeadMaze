@@ -15,7 +15,7 @@ function spawnEnemy(x, y){
         width: 24,
         height: 24,
         angle: 0,
-        speed: 1
+        speed: 1 + Math.random() * 0.7
     });
 }
 
@@ -44,7 +44,7 @@ function spawnRandomEnemy() {
         
         const dx = x - player.x;
         const dy = y - player.y;
-        if(Math.sqrt(dx * dx + dy * dy) < 400){
+        if(Math.sqrt(dx * dx + dy * dy) < 200){
             continue;
         }
 
@@ -153,5 +153,34 @@ export function drawEnemies(ctx) {
         ctx.fillRect(4, 2, 2, 2);
 
         ctx.restore();
+    }
+}
+
+export function drawEnemyPaths(ctx) {
+    ctx.strokeStyle = "rgba(255, 0, 0, 0.7)";
+    ctx.lineWidth = 3;
+
+    for (const enemy of enemies) {
+        let col = Math.floor((enemy.x + enemy.width / 2) / TILE);
+        let row = Math.floor((enemy.y + enemy.height / 2) / TILE);
+
+        ctx.beginPath();
+        ctx.moveTo(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2);
+
+        // Follow smaller numbers until the player (distance 0)
+        while (distances[row][col] > 0) {
+            let next = null;
+            for (const [dCol, dRow] of DIRECTIONS) {
+                const d = distances[row + dRow][col + dCol];
+                if (d !== -1 && d < distances[row][col]) {
+                    next = [col + dCol, row + dRow];
+                    break;
+                }
+            }
+            if (next === null) break;
+            [col, row] = next;
+            ctx.lineTo(col * TILE + TILE / 2, row * TILE + TILE / 2);
+        }
+        ctx.stroke();
     }
 }

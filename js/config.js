@@ -13,8 +13,8 @@ export const WORLD_HEIGHT = MAP_ROWS * TILE;
 
 // Time settings
 export const TIME = 300000.0;
-export const SPAWN_INTERVAL = 3000.0;
-export const MIN_SPAWN_INTERVAL = 600.0;
+export const SPAWN_INTERVAL = 2000.0;
+export const MIN_SPAWN_INTERVAL = 400.0;
 
 // diffrent 
 export const SPAWN_FACTOR = 0.75;

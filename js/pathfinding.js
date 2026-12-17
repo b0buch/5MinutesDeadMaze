@@ -43,3 +43,17 @@ export function updatePathfinding(){
         lastUpdate = performance.now();
     }
 }
+
+export function drawDistances(ctx) {
+    ctx.fillStyle = "yellow";
+    ctx.font = "24px Arial";
+    ctx.textAlign = "center";
+    for (let row = 0; row < distances.length; row++) {
+        for (let col = 0; col < distances[row].length; col++) {
+            if (distances[row][col] >= 0) {
+                ctx.fillText(distances[row][col], col * TILE + TILE / 2, row * TILE + TILE / 2);
+            }
+        }
+    }
+    ctx.textAlign = "left";
+}

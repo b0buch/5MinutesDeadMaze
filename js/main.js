@@ -5,18 +5,19 @@ import { player, updatePlayer, drawPlayer } from "./player.js";
 import { updateBullets, drawBullets, score } from "./bullets.js";
 import { drawMap } from "./map.js";
 import { drawTimer, getRemainingTime, getMinute } from "./timer.js";
-import { updateEnemies, drawEnemies } from "./enemies.js";
-import { updatePathfinding } from "./pathfinding.js";
+import { updateEnemies, drawEnemies, drawEnemyPaths } from "./enemies.js";
+import { updatePathfinding, drawDistances } from "./pathfinding.js";
 import { ZOOM } from "./config.js";
 
 // Game state: "playing" | "lost" | "won"
 let gameState = "playing";
+let debug = false;
 
 // R = restart (only after the game is over)
 document.addEventListener("keydown", function (event) {
-    if (event.key.toLowerCase() === "r" && gameState !== "playing") {
-        location.reload();
-    }
+    const key = event.key.toLowerCase();
+    if (key === "r" && gameState !== "playing") location.reload();
+    if (key === "b") debug = !debug;
 });
 
 function update() {
@@ -68,7 +69,9 @@ function draw() {
     ctx.translate(-camera.x, -camera.y); // from here: world coordinates
 
     drawMap(ctx);
+    if (debug) drawDistances(ctx);
     drawEnemies(ctx);
+    if (debug) drawEnemyPaths(ctx);
     drawBullets(ctx);
     drawPlayer(ctx);
 
