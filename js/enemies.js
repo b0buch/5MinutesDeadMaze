@@ -19,8 +19,6 @@ function spawnEnemy(x, y){
     });
 }
 
-spawnEnemy(5 * TILE + 30, 8 * TILE + 30);
-
 let lastSpawnTime = performance.now();
 
 function getSpawnInterval(){
